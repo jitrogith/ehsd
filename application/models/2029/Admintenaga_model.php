@@ -1,0 +1,124 @@
+<?php
+class Admintenaga_model extends CI_Model
+{
+
+    public function get_user($id)
+    {
+        $this->db->distinct();
+        $this->db->select('balai');
+        $this->db->where('id_user', $id);
+        return $this->db->get('balai_provinsi')->row();
+    }
+
+    public function get_kota_by_user($id)
+    {
+        $this->db->distinct();
+        $this->db->select('kota');
+        $this->db->where('id_user', $id);
+        return $this->db->get('hsd_tenaga')->result();
+    }
+
+    public function get_all_kontrol()
+    {
+        return $this->db->where('id', $this->session->userdata('id'))->get('hsd_kontrol')->row();
+    }
+
+    public function get_data_by_user_tenaga1($id, $keyword = '')
+    {
+        $this->db->select('id, items, kode, satuan, kota, harga291');
+        $this->db->where('id_user', $id);
+
+        if (!empty($keyword)) {
+            $this->db->group_start();
+            $this->db->like('items', $keyword);
+            $this->db->or_like('kode', $keyword);
+            $this->db->or_like('satuan', $keyword);
+            $this->db->group_end();
+        }
+
+        $this->db->order_by('kode', 'ASC');
+        return $this->db->get('hsd_tenaga')->result();
+    }
+
+    public function get_data_by_user_tenaga2($id, $keyword = '')
+    {
+        $this->db->select('id, items, kode, satuan, kota, harga292');
+        $this->db->where('id_user', $id);
+
+        if (!empty($keyword)) {
+            $this->db->group_start();
+            $this->db->like('items', $keyword);
+            $this->db->or_like('kode', $keyword);
+            $this->db->or_like('satuan', $keyword);
+            $this->db->group_end();
+        }
+
+        $this->db->order_by('kode', 'ASC');
+        return $this->db->get('hsd_tenaga')->result();
+    }
+
+    public function get_data_by_user_tenaga3($id, $keyword = '')
+    {
+        $this->db->select('id, items, kode, satuan, kota, harga293');
+        $this->db->where('id_user', $id);
+
+        if (!empty($keyword)) {
+            $this->db->group_start();
+            $this->db->like('items', $keyword);
+            $this->db->or_like('kode', $keyword);
+            $this->db->or_like('satuan', $keyword);
+            $this->db->group_end();
+        }
+
+        $this->db->order_by('kode', 'ASC');
+        return $this->db->get('hsd_tenaga')->result();
+    }
+
+    public function get_data_by_user_tenaga4($id, $keyword = '')
+    {
+        $this->db->select('id, items, kode, satuan, kota, harga294');
+        $this->db->where('id_user', $id);
+
+        if (!empty($keyword)) {
+            $this->db->group_start();
+            $this->db->like('items', $keyword);
+            $this->db->or_like('kode', $keyword);
+            $this->db->or_like('satuan', $keyword);
+            $this->db->group_end();
+        }
+
+        $this->db->order_by('kode', 'ASC');
+        return $this->db->get('hsd_tenaga')->result();
+    }
+
+    public function get_dokumen_by_user($id)
+    {
+        return $this->db->get_where('hsd_dokumen', [
+            'id_user' => $id,
+            'tahun'   => 2029
+        ])->row();
+    }
+
+    public function insert_or_update_dokumen($id, $field, $filename)
+    {
+        // $cek = $this->db->get_where('hsd_dokumen', ['id_user' => $id])->row();
+        $cek = $this->db->get_where('hsd_dokumen', [
+            'id_user' => $id,
+            'tahun'   => 2029
+        ])->row();
+
+        if ($cek) {
+            // Update jika sudah ada
+            $this->db->where('id_user', $id);
+            $this->db->where('tahun', 2029);
+            return $this->db->update('hsd_dokumen', [$field => $filename]);
+        } else {
+            // Insert baru
+            return $this->db->insert('hsd_dokumen', [
+                'id_user' => $id,
+                'tahun'   => 2029, // Pastikan tahun tersimpan 2029
+                $field    => $filename
+            ]);
+        }
+    }
+}
