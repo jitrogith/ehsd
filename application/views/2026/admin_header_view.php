@@ -1,3 +1,10 @@
+<?php
+header("X-Frame-Options: SAMEORIGIN"); // Anti-Clickjacking
+header("X-Content-Type-Options: nosniff"); // MIME sniffing protection
+header("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload"); // HSTS (aktif hanya jika sudah pakai HTTPS)
+header("Content-Security-Policy: frame-ancestors 'self';"); // Alternatif anti-clickjacking via CSP
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -77,10 +84,10 @@
             <!--        <span>Dashboard</span></a>-->
             <!--</li>-->
 
-            <?php $tahun_list = $this->db->get_where('hsd_tahun', ['status'=>'aktif'])->result(); ?>
+            <?php $tahun_list = $this->db->get_where('hsd_tahun', ['status' => 'aktif'])->result(); ?>
             <select id="tahun" onchange="redirectTahun()" class="form-control mt-3 ml-3 w-75" style="font-size:12px">
                 <?php foreach ($tahun_list as $t): ?>
-                    <option value="<?= $t->tahun ?>" 
+                    <option value="<?= $t->tahun ?>"
                         <?= $this->uri->segment(1) == $t->tahun ? 'selected' : '' ?>>
                         <?= $t->tahun ?>
                     </option>

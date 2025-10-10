@@ -1,3 +1,13 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
+header("Content-Security-Policy: default-src 'self'; script-src 'self';");
+
+if (empty($_SESSION['csrf_token'])) {
+  $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+?>
 <?php include 'admin_header_view.php'; ?>
 <!--<!DOCTYPE html>-->
 <!--<html lang="id">-->
@@ -72,6 +82,7 @@
           </div>
 
           <form id="form-periode">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
             <div id="periode-container">
               <?php foreach ($periode as $index => $p): ?>
                 <div class="row mb-2">
@@ -84,10 +95,10 @@
                     </select>
                   </div>
                   <div class="col-md-5">
-                    <input type="date" name="periode[<?= $index ?>][start]" class="form-control" value="<?= $p->start_date ?>">
+                    <input type="date" name="periode[<?= $index ?>][start]" class="form-control" value="<?= htmlspecialchars($p->start_date, ENT_QUOTES, 'UTF-8') ?>">
                   </div>
                   <div class="col-md-5">
-                    <input type="date" name="periode[<?= $index ?>][end]" class="form-control" value="<?= $p->end_date ?>">
+                    <input type="date" name="periode[<?= $index ?>][end]" class="form-control" value="<?= htmlspecialchars($p->end_date, ENT_QUOTES, 'UTF-8') ?>">
                   </div>
                 </div>
               <?php endforeach; ?>
@@ -95,7 +106,7 @@
             <br>
             <div class="button1">
               <!--<button type="button" class="btn btn-secondary button1" id="add-row">+ Tambah Periode</button>-->
-              <button type="submit" class="btn btn-primary button1 <?= $this->session->userdata('status') !== 'administrator'? 'disabled':'' ?>">Simpan Periode</button>
+              <button type="submit" class="btn btn-primary button1 <?= $this->session->userdata('status') !== 'administrator' ? 'disabled' : '' ?>">Simpan Periode</button>
             </div>
           </form>
         </div>

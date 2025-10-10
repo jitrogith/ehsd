@@ -1,4 +1,15 @@
 <?php
+header("X-Frame-Options: SAMEORIGIN"); // Anti-Clickjacking
+header("X-Content-Type-Options: nosniff"); // MIME sniffing protection
+header("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload"); // HSTS (aktif hanya jika sudah pakai HTTPS)
+header("Content-Security-Policy: frame-ancestors 'self';"); // Alternatif anti-clickjacking via CSP
+// if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
+//     ini_set('zlib.output_compression', 'Off');
+//     header("Content-Encoding: identity");
+// }
+// header("X-Pad: " . str_repeat("0", rand(1, 50)));
+?>
+<?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
 class Chartharga extends CI_Controller

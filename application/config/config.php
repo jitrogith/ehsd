@@ -1,5 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
+ini_set('session.cookie_httponly', 1);
+ini_set('session.cookie_secure', 1); // Aktifkan hanya jika sudah HTTPS
 
 /*
 |--------------------------------------------------------------------------

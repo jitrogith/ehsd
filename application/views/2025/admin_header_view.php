@@ -1,3 +1,14 @@
+<?php
+header("X-Frame-Options: SAMEORIGIN"); // Anti-Clickjacking
+header("X-Content-Type-Options: nosniff"); // MIME sniffing protection
+header("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload"); // HSTS (aktif hanya jika sudah pakai HTTPS)
+header("Content-Security-Policy: frame-ancestors 'self';"); // Alternatif anti-clickjacking via CSP
+if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
+    ini_set('zlib.output_compression', 'Off');
+    header("Content-Encoding: identity");
+}
+header("X-Pad: " . str_repeat("0", rand(1, 50)));
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,23 +38,27 @@
         text-transform: none !important;
         font-family: Arial, Helvetica, sans-serif !important;
     }
-    
-    #itemmaterial, #itemtenaga, #itemalat, #itempekerjaan, #itemsmkk, #itempengujianteknis{
+
+    #itemmaterial,
+    #itemtenaga,
+    #itemalat,
+    #itempekerjaan,
+    #itemsmkk,
+    #itempengujianteknis {
         font-size: 14px;
     }
-    
+
     .sidebar-div {
-      border-top: 1px solid #fff;
-      width: 80%;
-      margin-left:10px;
-      overflow-y: auto; 
+        border-top: 1px solid #fff;
+        width: 80%;
+        margin-left: 10px;
+        overflow-y: auto;
     }
-    
+
     .active {
         color: yellow !important;
         font-weight: 600 !important;
     }
-    
 </style>
 
 <body id="page-top">
@@ -53,10 +68,10 @@
 
         <!-- Sidebar -->
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-            
+
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="<?= site_url('') ?>">
                 <div class="sidebar-brand-icon rotate-n-15"></div>
-            
+
                 <div class="adminehsd d-none d-md-block">
                     <img id="sidebar-logo" src="<?= base_url() ?>assets/pic/logo-bm.png" alt="Logo" height="45">
                 </div>
@@ -72,59 +87,59 @@
             <!--        <i class="fas fa-fw fa-tachometer-alt"></i>-->
             <!--        <span>Dashboard</span></a>-->
             <!--</li>-->
-        
-            <?php $tahun_list = $this->db->get_where('hsd_tahun', ['status'=>'aktif'])->result(); ?>
-			<div class="d-flex justify-content-center">
-            <select id="tahun" onchange="redirectTahun()" class="form-control mt-3 ml-1 w-75" style="font-size:12px">
-                <?php foreach ($tahun_list as $t): ?>
-                    <option value="<?= $t->tahun ?>" 
-                        <?= $this->uri->segment(1) == $t->tahun ? 'selected' : '' ?>>
-                        <?= $t->tahun ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
+
+            <?php $tahun_list = $this->db->get_where('hsd_tahun', ['status' => 'aktif'])->result(); ?>
+            <div class="d-flex justify-content-center">
+                <select id="tahun" onchange="redirectTahun()" class="form-control mt-3 ml-1 w-75" style="font-size:12px">
+                    <?php foreach ($tahun_list as $t): ?>
+                        <option value="<?= $t->tahun ?>"
+                            <?= $this->uri->segment(1) == $t->tahun ? 'selected' : '' ?>>
+                            <?= $t->tahun ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
             </div>
-			<div class="d-flex justify-content-center m-1">
-			<?php if($this->session->userdata('status') == 'admin') : ?>
-				<a href="<?= base_url('download/manual/balai') ?>" 
-				   class="btn btn-warning btn-sm" style="margin:5px; color:#000; margin:5px; font-size:12px">
-				   Download Manual
-				</a>
-			<?php endif; ?>
+            <div class="d-flex justify-content-center m-1">
+                <?php if ($this->session->userdata('status') == 'admin') : ?>
+                    <a href="<?= base_url('download/manual/balai') ?>"
+                        class="btn btn-warning btn-sm" style="margin:5px; color:#000; margin:5px; font-size:12px">
+                        Download Manual
+                    </a>
+                <?php endif; ?>
 
-			<?php if($this->session->userdata('status') == 'administrator' || $this->session->userdata('status') == 'binamarga') : ?>
-				<a href="<?= base_url('download/manual/pusat') ?>" 
-				   class="btn btn-warning btn-sm" style="margin:5px; color:#000; margin:5px; font-size:12px">
-				   Download Manual
-				</a>
-			<?php endif; ?>
-			</div>
+                <?php if ($this->session->userdata('status') == 'administrator' || $this->session->userdata('status') == 'binamarga') : ?>
+                    <a href="<?= base_url('download/manual/pusat') ?>"
+                        class="btn btn-warning btn-sm" style="margin:5px; color:#000; margin:5px; font-size:12px">
+                        Download Manual
+                    </a>
+                <?php endif; ?>
+            </div>
 
-			
+
             <!--=========================== AKSES ADMIN BALAI (START)====================================-->
-            
-            <?php include 'admin_header_balai.php';?>
-            
+
+            <?php include 'admin_header_balai.php'; ?>
+
             <!--=========================== AKSES ADMIN BALAI (END)====================================-->
-            
-            <!--<?php include 'admin_header_binamarga.php';?>-->
-            
+
+            <!--<?php include 'admin_header_binamarga.php'; ?>-->
+
             <!--=========================== AKSES ADMINISTRATOR (START)====================================-->
-            
+
             <!-- Divider -->
             <hr class="sidebar-divider">
-            <?php include 'admin_header_administrator.php';?>
-            
+            <?php include 'admin_header_administrator.php'; ?>
+
             <!--=========================== AKSES ADMINISTRATOR (END)====================================-->
-    
-                <!-- Sidebar Toggler (Sidebar) -->
-                <div class="text-center d-none d-md-inline">
-                    <button class="rounded-circle border-0" id="sidebarToggle"></button>
-                </div>
-                
-            </ul>
-            <!-- End of Sidebar -->
-        
+
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+        <!-- End of Sidebar -->
+
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
 
@@ -144,7 +159,7 @@
                             <?= $this->session->userdata('status') == 'administrator' ? 'Admin eHSD' :  $this->session->userdata('balai') ?>
                         </button>
                     </a>
-                       
+
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav ml-auto">
 
@@ -201,4 +216,3 @@
                         }
                     }
                 </script>
-                

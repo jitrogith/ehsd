@@ -1,3 +1,14 @@
+<?php
+header("X-Frame-Options: SAMEORIGIN"); // Anti-Clickjacking
+header("X-Content-Type-Options: nosniff"); // MIME sniffing protection
+header("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload"); // HSTS (aktif hanya jika sudah pakai HTTPS)
+header("Content-Security-Policy: frame-ancestors 'self';"); // Alternatif anti-clickjacking via CSP
+if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
+    ini_set('zlib.output_compression', 'Off');
+    header("Content-Encoding: identity");
+}
+header("X-Pad: " . str_repeat("0", rand(1, 50)));
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,17 +38,21 @@
         text-transform: none !important;
         font-family: Arial, Helvetica, sans-serif !important;
     }
-    
-    #itemmaterial, #itemtenaga, #itemalat, #itempekerjaan, #itemsmkk, #itempengujianteknis{
+
+    #itemmaterial,
+    #itemtenaga,
+    #itemalat,
+    #itempekerjaan,
+    #itemsmkk,
+    #itempengujianteknis {
         font-size: 14px;
     }
-    
-    .sidebar-div {
-      border-top: 1px solid #fff;
-      width: 80%;
-      margin-left:10px;
-    }
 
+    .sidebar-div {
+        border-top: 1px solid #fff;
+        width: 80%;
+        margin-left: 10px;
+    }
 </style>
 
 <body id="page-top">
@@ -46,9 +61,9 @@
     <div id="wrapper">
 
         <!-- Sidebar -->
-       
-            <!-- End of Sidebar -->
-        
+
+        <!-- End of Sidebar -->
+
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
 
@@ -68,7 +83,7 @@
                             <?= $this->session->userdata('status') == 'administrator' ? 'Admin eHSD' :  $this->session->userdata('balai') ?>
                         </button>
                     </a>
-                       
+
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav ml-auto">
 
@@ -113,17 +128,16 @@
                     </ul>
 
                 </nav>
-            <div>
-                <!-- End of Topbar -->
-                
-<!--<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>-->
-<script>
-function redirectTahun() {
-    var tahun = document.getElementById('tahun').value;
-    if (tahun) {
-        window.location.href = "<?= base_url(); ?>" + tahun;
-        // window.location.href = "<?= base_url(); ?>" + tahun + "/dashboard";
-    }
-}
-</script>
-                
+                <div>
+                    <!-- End of Topbar -->
+
+                    <!--<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>-->
+                    <script>
+                        function redirectTahun() {
+                            var tahun = document.getElementById('tahun').value;
+                            if (tahun) {
+                                window.location.href = "<?= base_url(); ?>" + tahun;
+                                // window.location.href = "<?= base_url(); ?>" + tahun + "/dashboard";
+                            }
+                        }
+                    </script>

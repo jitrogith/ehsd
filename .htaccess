@@ -1,3 +1,20 @@
+# Blokir akses ke semua file log
+<FilesMatch "\.(log|ini|mdb|cgi)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# Blokir akses ke file WS_FTP.LOG
+<Files "WS_FTP.LOG">
+    Deny from all
+</Files>
+
+# Blokir akses ke direktori .svn
+RedirectMatch 404 /\.svn(/|$)
+
+# Nonaktifkan directory listing
+Options -Indexes
+
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

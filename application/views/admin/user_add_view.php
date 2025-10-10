@@ -1,22 +1,33 @@
-<?php include 'admin_header_view.php';?>
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+header("Content-Security-Policy: default-src 'self'; script-src 'self';");
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+?>
+<?php include 'admin_header_view.php'; ?>
 <!--<!DOCTYPE html>-->
 <!--<html>-->
+
 <head>
-<!--  <meta charset="UTF-8">-->
-<!--  <title>Data User</title>-->
+    <!--  <meta charset="UTF-8">-->
+    <!--  <title>Data User</title>-->
 
-  <!-- DataTables CSS -->
-  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
 
-  <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <!-- DataTables JS -->
-  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-  <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
 
-  <!-- Optional Bootstrap -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- Optional Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 
 
 </head>
@@ -27,6 +38,7 @@
         </div>
         <div class="card-body m-3" style="font-size:14px">
             <form method="post" action="<?= site_url('admin/user/insert') ?>">
+                <!-- <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>"> -->
                 <input type="hidden" name="id_user" id="id_user" value="">
                 <div class="row">
                     <div class="col-md-6">
@@ -81,12 +93,12 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         const statusSelect = document.getElementById('status');
         const balaiGroup = document.getElementById('balai-group');
         const balaiSelect = document.getElementById('balai');
         const idUserInput = document.getElementById('id_user');
-    
+
         function updateBalaiVisibility() {
             const selectedStatus = statusSelect.value;
             if (selectedStatus === 'user' || selectedStatus === 'admin') {
@@ -97,11 +109,11 @@
                 idUserInput.value = '';
             }
         }
-    
+
         statusSelect.addEventListener('change', updateBalaiVisibility);
         updateBalaiVisibility();
-    
-        balaiSelect.addEventListener('change', function () {
+
+        balaiSelect.addEventListener('change', function() {
             const selectedOption = this.options[this.selectedIndex];
             const idUser = selectedOption.getAttribute('data-id_user');
             idUserInput.value = idUser ?? '';
@@ -111,4 +123,4 @@
 
 <!--</body>-->
 <!--</html>-->
-<?php include 'admin_footerchart_view.php';?>
+<?php include 'admin_footerchart_view.php'; ?>
